@@ -90,7 +90,6 @@ export const BUSINESS_CONFIG = {
     whatsappDisplay: "+234 800 000 0000",
     email: "concierge@pitchside-tickets.example",
     supportHours: "Daily, 08:00 – 22:00 WAT",
-    location: "Victoria Island, Lagos, Nigeria",
   },
   payment: {
     methodLabel: "Bitcoin (BTC)",

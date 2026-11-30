@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+import { Clock, Mail, MessageCircle } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { buildWhatsAppInquiryUrl } from "@/lib/format";
 
@@ -79,14 +79,6 @@ export default function ContactPage() {
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-[#09575c]" />
               <span>{BUSINESS_CONFIG.contact.supportHours}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#09575c]" />
-              <span>{BUSINESS_CONFIG.contact.location}</span>
-            </div>
-            <div className="flex items-center gap-2 pt-2 text-xs">
-              <ShieldCheck className="h-4 w-4 text-[#095c51]" />
-              <span>Timezone: {BUSINESS_CONFIG.timezone}</span>
             </div>
           </div>
         </div>
