@@ -14,12 +14,12 @@ export interface TicketTier {
   name: string;
   description: string;
   perks: string[];
-  priceNgn: number;
+  priceUsd: number;
   availabilityLabel: string;
 }
 
 export interface TeamInfo {
-  id: number;
+  id: number | string;
   name: string;
   shortName: string;
   logo: string;
@@ -28,7 +28,8 @@ export interface TeamInfo {
 }
 
 export interface CompetitionInfo {
-  id: number;
+  id: number | string;
+  slug?: string;
   name: string;
   country: string;
   logo: string;
@@ -45,7 +46,8 @@ export type FixturePhase = "upcoming" | "live" | "completed";
 
 export interface NormalizedFixture {
   id: string;
-  apiFixtureId: number;
+  externalId: string;
+  sourceProvider: "espn" | "api-football";
   competition: CompetitionInfo;
   homeTeam: TeamInfo;
   awayTeam: TeamInfo;
@@ -61,17 +63,12 @@ export interface NormalizedFixture {
   };
   imageUrl: string;
   description: string;
-  isDemonstration: boolean;
-  /**
-   * Only fixtures explicitly approved in business.ts carry ticket tiers and allow checkout.
-   * Unapproved API-Football fixtures remain discovery-only.
-   */
   ticketsApproved: boolean;
   ticketTiers: TicketTier[];
 }
 
 export interface ApiLeagueSummary {
-  id: number;
+  id: string;
   name: string;
   country: string;
   logo: string;
@@ -88,9 +85,8 @@ export interface CheckoutSelection {
   venueCity: string;
   categoryId: TicketCategoryId;
   categoryName: string;
-  unitPriceNgn: number;
+  unitPriceUsd: number;
   quantity: number;
-  isDemonstration: boolean;
 }
 
 export interface LocalOrderRecord {
@@ -106,9 +102,8 @@ export interface LocalOrderRecord {
   venueDisplay: string;
   categoryId: TicketCategoryId;
   categoryName: string;
-  unitPriceNgn: number;
+  unitPriceUsd: number;
   quantity: number;
-  totalAmountNgn: number;
+  totalAmountUsd: number;
   status: "PENDING PAYMENT VERIFICATION";
-  isDemonstration: boolean;
 }

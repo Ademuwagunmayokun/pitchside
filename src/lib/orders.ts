@@ -1,7 +1,7 @@
 import type { CheckoutSelection, LocalOrderRecord } from "@/types/football";
 
-const ORDERS_STORAGE_KEY = "pitchside_demo_orders_v1";
-const CHECKOUT_STORAGE_KEY = "pitchside_pending_checkout_v1";
+const ORDERS_STORAGE_KEY = "pitchside_demo_orders_v2";
+const CHECKOUT_STORAGE_KEY = "pitchside_pending_checkout_v2";
 
 function isBrowser(): boolean {
   return typeof window !== "undefined";

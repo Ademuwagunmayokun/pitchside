@@ -3,8 +3,8 @@ import type { LocalOrderRecord } from "@/types/football";
 
 const LAGOS_TZ = BUSINESS_CONFIG.timezone;
 
-export function formatNgn(amount: number): string {
-  return `₦${amount.toLocaleString("en-NG", {
+export function formatUsd(amount: number): string {
+  return `$${amount.toLocaleString("en-US", {
     maximumFractionDigits: 0,
   })}`;
 }
@@ -83,7 +83,7 @@ export function buildWhatsAppOrderUrl(order: {
   matchTitle: string;
   categoryName: string;
   quantity: number;
-  totalAmountNgn: number;
+  totalAmountUsd: number;
   customerName: string;
   customerEmail: string;
   customerPhone?: string;
@@ -91,17 +91,18 @@ export function buildWhatsAppOrderUrl(order: {
   const lines = [
     `Hello ${BUSINESS_CONFIG.brand.name} Team,`,
     ``,
-    `I have initiated a ticket order and would like to confirm payment:`,
+    `I have initiated a ticket order and would like to confirm my Bitcoin (BTC) payment:`,
     `• Order Reference: ${order.reference}`,
     `• Match: ${order.matchTitle}`,
     `• Category: ${order.categoryName}`,
     `• Quantity: ${order.quantity}`,
-    `• Total Amount: ${formatNgn(order.totalAmountNgn)}`,
+    `• Total Amount: ${formatUsd(order.totalAmountUsd)}`,
+    `• BTC Wallet: ${BUSINESS_CONFIG.payment.walletAddress}`,
     `• Name: ${order.customerName}`,
     `• Email for Ticket Delivery: ${order.customerEmail}`,
     ...(order.customerPhone ? [`• Phone: ${order.customerPhone}`] : []),
     ``,
-    `Please verify my transfer and send the match ticket to my email.`,
+    `Please verify my Bitcoin payment and send the match ticket to my email.`,
   ];
 
   const text = encodeURIComponent(lines.join("\n"));
@@ -114,16 +115,16 @@ export function buildWhatsAppInquiryUrl(message: string): string {
   )}`;
 }
 
-export function formatOrderBankCopyText(order: Pick<
+export function formatOrderPaymentCopyText(order: Pick<
   LocalOrderRecord,
-  "reference" | "matchTitle" | "quantity" | "totalAmountNgn" | "categoryName"
+  "reference" | "matchTitle" | "quantity" | "totalAmountUsd" | "categoryName"
 >): string {
   return [
-    `${BUSINESS_CONFIG.brand.name} — MANUAL PAYMENT DETAILS`,
-    `Bank Name: ${BUSINESS_CONFIG.payment.bankName}`,
-    `Account Name: ${BUSINESS_CONFIG.payment.accountName}`,
-    `Account Number: ${BUSINESS_CONFIG.payment.accountNumber}`,
-    `Amount: ${formatNgn(order.totalAmountNgn)}`,
+    `${BUSINESS_CONFIG.brand.name} — BITCOIN (BTC) PAYMENT DETAILS`,
+    `Payment Method: ${BUSINESS_CONFIG.payment.methodLabel}`,
+    `Network: ${BUSINESS_CONFIG.payment.network}`,
+    `BTC Wallet Address: ${BUSINESS_CONFIG.payment.walletAddress}`,
+    `Amount Due: ${formatUsd(order.totalAmountUsd)}`,
     `Order Reference: ${order.reference}`,
     `Match: ${order.matchTitle} (${order.quantity}x ${order.categoryName})`,
   ].join("\n");
