@@ -86,8 +86,8 @@ export const BUSINESS_CONFIG = {
   },
   contact: {
     /** Digits only in international format (no '+' or spaces) for wa.me links */
-    whatsappNumber: "2348000000000",
-    whatsappDisplay: "+234 800 000 0000",
+    whatsappNumber: "16064489444",
+    whatsappDisplay: "+1 (606) 448-9444",
     email: "concierge@pitchside-tickets.example",
     supportHours: "Daily, 08:00 – 22:00 WAT",
   },

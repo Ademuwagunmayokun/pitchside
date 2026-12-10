@@ -427,7 +427,7 @@ function normalizeEspnEvent(
       logo: homeLogo,
       monogram:
         home.team.abbreviation || buildTeamMonogram(home.team.displayName),
-      accentColor: home.team.color ? `#${home.team.color}` : "#09575c",
+      accentColor: home.team.color ? `#${home.team.color}` : "#546EE5",
     },
     awayTeam: {
       id: away.team.id,
@@ -437,7 +437,7 @@ function normalizeEspnEvent(
       logo: awayLogo,
       monogram:
         away.team.abbreviation || buildTeamMonogram(away.team.displayName),
-      accentColor: away.team.color ? `#${away.team.color}` : "#095c51",
+      accentColor: away.team.color ? `#${away.team.color}` : "#1E293B",
     },
     kickoffIso: event.date,
     venue: {
@@ -574,7 +574,7 @@ function normalizeApiFootballFixture(
       shortName: buildTeamMonogram(raw.teams.home.name),
       logo: raw.teams.home.logo,
       monogram: buildTeamMonogram(raw.teams.home.name),
-      accentColor: "#09575c",
+      accentColor: "#546EE5",
     },
     awayTeam: {
       id: raw.teams.away.id,
@@ -582,7 +582,7 @@ function normalizeApiFootballFixture(
       shortName: buildTeamMonogram(raw.teams.away.name),
       logo: raw.teams.away.logo,
       monogram: buildTeamMonogram(raw.teams.away.name),
-      accentColor: "#095c51",
+      accentColor: "#1E293B",
     },
     kickoffIso: raw.fixture.date,
     venue: {

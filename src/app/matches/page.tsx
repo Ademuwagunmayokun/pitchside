@@ -27,39 +27,34 @@ function MatchesDirectoryInner() {
 
   return (
     <div className="pb-10">
-      {/* Page Header */}
-      <section className="bg-[#09575c] text-white py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2cc7a1]">
-            Match Discovery &amp; Approved Tickets
-          </span>
-          <h1 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight mt-2">
-            BROWSE MATCHES
-          </h1>
-          <p className="text-sm sm:text-base text-white/85 mt-2 max-w-2xl">
-            Filter upcoming fixtures across Premier League, Champions League, La Liga,
-            Serie A, Bundesliga, and international competitions.
-          </p>
+      {/* Light Airy Header matching Hellotickets */}
+      <section className="bg-[#F4F7FE] py-10 sm:py-12 border-b border-[#E2E8F0]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-5">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E293B]">
+              Browse football matches
+            </h1>
+            <p className="text-sm sm:text-base text-[#475569] mt-1.5 max-w-2xl">
+              Filter upcoming fixtures across Premier League, Champions League, La Liga,
+              Serie A, Bundesliga, and international competitions.
+            </p>
+          </div>
+
+          <MatchSearchPanel
+            searchQuery={searchQuery}
+            competition={competition}
+            selectedDate={selectedDate}
+            onSearchQueryChange={setSearchQuery}
+            onCompetitionChange={setCompetition}
+            onDateChange={setSelectedDate}
+            onSubmit={() => {
+              const el = document.getElementById("directory-upcoming");
+              el?.scrollIntoView({ behavior: "smooth" });
+            }}
+            onReset={handleReset}
+          />
         </div>
       </section>
-
-      {/* Elevated Search Bar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <MatchSearchPanel
-          searchQuery={searchQuery}
-          competition={competition}
-          selectedDate={selectedDate}
-          onSearchQueryChange={setSearchQuery}
-          onCompetitionChange={setCompetition}
-          onDateChange={setSelectedDate}
-          onSubmit={() => {
-            const el = document.getElementById("directory-upcoming");
-            el?.scrollIntoView({ behavior: "smooth" });
-          }}
-          onReset={handleReset}
-          elevated
-        />
-      </div>
 
       <div id="directory-upcoming">
         <UpcomingMatchesExplorer
@@ -67,6 +62,7 @@ function MatchesDirectoryInner() {
           competition={competition}
           selectedDate={selectedDate}
           onCompetitionChange={setCompetition}
+          onDateChange={setSelectedDate}
           onResetFilters={handleReset}
         />
       </div>
@@ -80,7 +76,7 @@ export default function MatchesPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-sm text-[#565c5d]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 text-sm text-[#64748B]">
           Loading matches directory...
         </div>
       }

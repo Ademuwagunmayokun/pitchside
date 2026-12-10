@@ -1,27 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #efefef;
-  --bg-surface: #ffffff;
-  --brand-primary: #09575c;
-  --brand-secondary: #095c51;
-  --brand-accent: #2cc7a1;
-  --text-body: #565c5d;
-  --text-heading: #162223;
-  --border-subtle: #dfe3e3;
-  --status-error: #c23b3b;
+  --brand-indigo: #546EE5;
+  --brand-indigo-hover: #445CD1;
+  --surface-hero: #F4F7FE;
+  --surface-default: #FFFFFF;
+  --surface-muted: #F8FAFC;
+  --surface-dark: #000000;
+  --text-heading: #1E293B;
+  --text-body: #475569;
+  --text-muted: #64748B;
+  --border-subtle: #E2E8F0;
+  --color-error: #D92D20;
 }
 
 @theme inline {
-  --color-background: var(--bg-canvas);
-  --color-foreground: var(--text-body);
-  --color-surface: var(--bg-surface);
-  --color-primary: var(--brand-primary);
-  --color-secondary: var(--brand-secondary);
-  --color-accent: var(--brand-accent);
-  --color-error: var(--status-error);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--surface-default);
+  --color-foreground: var(--text-heading);
+  --color-primary: var(--brand-indigo);
+  --font-sans: var(--font-inter), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 html {
@@ -29,13 +27,13 @@ html {
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-body);
+  background-color: var(--surface-default);
+  color: var(--text-heading);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
 }

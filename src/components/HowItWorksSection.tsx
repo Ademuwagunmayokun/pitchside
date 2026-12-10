@@ -28,21 +28,14 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24"
+      className="mx-auto max-w-6xl px-4 sm:px-6 py-12 scroll-mt-20"
     >
-      <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#095c51]">
-            Simple Manual Booking Flow
-          </span>
-          <h2 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#162223] mt-1">
-            HOW IT WORKS
-          </h2>
-        </div>
-        <p className="text-sm text-[#565c5d] max-w-md">
-          No complicated gateways. Reserve your matchday allocation, pay directly to
-          the configured BTC wallet, and have your verified ticket delivered personally to
-          your inbox.
+      <div className="mb-7">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B]">
+          How it works
+        </h2>
+        <p className="text-sm text-[#64748B] mt-1">
+          Three straightforward steps from fixture selection to email e-ticket delivery.
         </p>
       </div>
 
@@ -52,22 +45,22 @@ export function HowItWorksSection() {
           return (
             <div
               key={step.number}
-              className="bg-white rounded-2xl border border-[#dfe3e3] p-7 flex flex-col justify-between gap-6 transition-colors hover:border-[#09575c]/40"
+              className="rounded-lg border border-[#E2E8F0] bg-white p-6 flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-4xl font-bold text-[#09575c]/25">
+                <span className="text-2xl font-bold text-[#546EE5]">
                   {step.number}
                 </span>
-                <div className="h-11 w-11 rounded-xl bg-[#09575c]/8 flex items-center justify-center">
-                  <Icon className="h-5 w-5 text-[#09575c]" />
+                <div className="h-9 w-9 rounded-md bg-[#F4F7FE] flex items-center justify-center">
+                  <Icon className="h-4 w-4 text-[#546EE5]" />
                 </div>
               </div>
 
               <div>
-                <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-[#162223] mb-2">
+                <h3 className="text-base font-bold text-[#1E293B] mb-1.5">
                   {step.number} — {step.title}
                 </h3>
-                <p className="text-sm text-[#565c5d] leading-relaxed">
+                <p className="text-sm text-[#475569] leading-relaxed">
                   {step.description}
                 </p>
               </div>

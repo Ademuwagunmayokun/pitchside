@@ -98,15 +98,15 @@ export default function CompetitionsPage() {
 
   return (
     <div className="pb-14">
-      <section className="bg-[#09575c] text-white py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2cc7a1]">
+      <section className="bg-[#F4F7FE] border-b border-[#E2E8F0] py-10 sm:py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#546EE5]">
             Global Football Directory
           </span>
-          <h1 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight mt-2">
-            COMPETITIONS
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E293B] mt-1.5">
+            Competitions
           </h1>
-          <p className="text-sm sm:text-base text-white/85 mt-2 max-w-2xl">
+          <p className="text-sm sm:text-base text-[#475569] mt-2 max-w-2xl">
             Explore Europe&apos;s flagship domestic leagues and continental tournaments
             with real upcoming match schedules.
           </p>
@@ -114,8 +114,8 @@ export default function CompetitionsPage() {
       </section>
 
       {/* Featured Competitions Grid */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
-        <h2 className="font-display text-3xl font-bold uppercase text-[#162223] mb-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
+        <h2 className="text-xl font-bold text-[#1E293B] mb-5">
           Flagship Competitions
         </h2>
 
@@ -124,40 +124,32 @@ export default function CompetitionsPage() {
             <Link
               key={comp.filterKey}
               href={`/matches?comp=${comp.filterKey}`}
-              className="group bg-white rounded-2xl border border-[#dfe3e3] overflow-hidden flex flex-col hover:border-[#09575c]/50 transition-all"
+              className="group block"
             >
-              <div className="relative h-36 overflow-hidden bg-[#09575c]">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#F1F5F9]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={comp.image}
                   alt={comp.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
-                  <div className="flex items-center gap-2">
-                    <CompetitionLogo src={comp.logo} alt={comp.name} />
-                    <span className="font-display text-2xl font-bold uppercase tracking-tight">
-                      {comp.name}
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2cc7a1]">
-                    {comp.country}
-                  </span>
-                </div>
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <p className="text-sm text-[#565c5d] leading-relaxed">
+              <div className="pt-3 space-y-1">
+                <div className="flex items-center gap-2">
+                  <CompetitionLogo src={comp.logo} alt={comp.name} />
+                  <h3 className="text-base font-bold text-[#1E293B] group-hover:text-[#546EE5] transition-colors">
+                    {comp.name}
+                  </h3>
+                  <span className="text-xs text-[#64748B]">• {comp.country}</span>
+                </div>
+                <p className="text-xs text-[#64748B] leading-relaxed">
                   {comp.summary}
                 </p>
-                <div className="flex items-center justify-between pt-3 border-t border-[#efefef] text-xs font-semibold text-[#09575c]">
-                  <span>Live schedule feed</span>
-                  <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>View Matches</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
+                <span className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-[#546EE5]">
+                  <span>View matches</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
               </div>
             </Link>
           ))}
@@ -165,28 +157,28 @@ export default function CompetitionsPage() {
       </section>
 
       {/* Global Competition Directory */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14">
-        <div className="bg-white rounded-2xl border border-[#dfe3e3] p-6 sm:p-8 space-y-6">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-12">
+        <div className="rounded-lg border border-[#E2E8F0] bg-white p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#095c51] mb-1">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#546EE5] mb-1">
                 <Globe className="h-4 w-4" />
                 <span>Supported Leagues</span>
               </div>
-              <h2 className="font-display text-3xl font-bold uppercase text-[#162223]">
+              <h2 className="text-xl font-bold text-[#1E293B]">
                 Global Competition Index
               </h2>
             </div>
 
             {apiStatus === "ok" && (
               <div className="relative w-full sm:w-72">
-                <Search className="h-4 w-4 text-[#09575c] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="h-4 w-4 text-[#546EE5] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter leagues or countries..."
-                  className="w-full rounded-xl border border-[#dfe3e3] bg-[#f9fafa] pl-10 pr-4 py-2.5 text-sm text-[#162223] focus:border-[#09575c] focus:bg-white focus:outline-none"
+                  className="w-full rounded border border-[#E2E8F0] bg-white pl-10 pr-4 py-2 text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:border-[#546EE5] focus:outline-none"
                 />
               </div>
             )}
@@ -197,14 +189,14 @@ export default function CompetitionsPage() {
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="h-16 rounded-xl bg-[#f7f8f8] border border-[#efefef] animate-pulse"
+                  className="h-16 rounded bg-[#F8FAFC] border border-[#E2E8F0] animate-pulse"
                 />
               ))}
             </div>
           )}
 
           {apiStatus === "error" && (
-            <div className="rounded-xl border border-[#c23b3b]/25 bg-[#c23b3b]/5 p-5 text-xs text-[#c23b3b]">
+            <div className="rounded border border-[#D92D20]/30 bg-[#FEF2F2] p-5 text-xs text-[#D92D20]">
               Could not retrieve global leagues right now.
             </div>
           )}
@@ -215,14 +207,14 @@ export default function CompetitionsPage() {
                 <Link
                   key={league.id}
                   href={`/matches?comp=${league.filterKey}`}
-                  className="flex items-center gap-3 rounded-xl border border-[#efefef] bg-[#fcfdfd] p-3 hover:border-[#09575c]/40 transition-colors"
+                  className="flex items-center gap-3 rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3 hover:border-[#546EE5] hover:bg-white transition-colors"
                 >
                   <CompetitionLogo src={league.logo} alt={league.name} />
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#162223] truncate">
+                    <p className="text-xs font-bold text-[#1E293B] truncate">
                       {league.name}
                     </p>
-                    <p className="text-[11px] text-[#565c5d] truncate">
+                    <p className="text-[11px] text-[#64748B] truncate">
                       {league.country} • {league.season}
                     </p>
                   </div>

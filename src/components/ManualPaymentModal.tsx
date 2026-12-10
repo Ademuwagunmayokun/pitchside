@@ -75,18 +75,15 @@ export function ManualPaymentModal({
       aria-modal="true"
       aria-labelledby="manual-payment-heading"
     >
-      <div className="relative w-full max-w-xl rounded-2xl border border-[#dfe3e3] bg-white shadow-2xl overflow-hidden my-auto">
+      <div className="relative w-full max-w-xl rounded-xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden my-auto">
         {/* Top Modal Header */}
-        <div className="bg-[#09575c] px-6 py-5 text-white flex items-start justify-between gap-4">
+        <div className="bg-[#546EE5] px-6 py-5 text-white flex items-start justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2cc7a1]/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#2cc7a1] mb-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold text-white mb-2">
               <Clock className="h-3 w-3" />
               <span>{order.status}</span>
             </span>
-            <h2
-              id="manual-payment-heading"
-              className="font-display text-3xl font-bold uppercase tracking-tight"
-            >
+            <h2 id="manual-payment-heading" className="text-2xl font-bold">
               Complete Your Payment
             </h2>
           </div>
@@ -104,25 +101,25 @@ export function ManualPaymentModal({
         {/* Body */}
         <div className="p-6 space-y-5">
           {/* Order Summary Strip */}
-          <div className="rounded-xl border border-[#dfe3e3] bg-[#f8fafa] p-4 grid grid-cols-2 gap-3 text-sm">
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#F4F7FE] p-4 grid grid-cols-2 gap-3 text-sm">
             <div>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#565c5d]">
+              <span className="block text-xs font-medium text-[#64748B]">
                 Order Reference
               </span>
-              <span className="font-mono text-sm font-bold text-[#09575c]">
+              <span className="font-mono text-sm font-bold text-[#546EE5]">
                 {order.reference}
               </span>
             </div>
             <div className="text-right">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#565c5d]">
+              <span className="block text-xs font-medium text-[#64748B]">
                 Total Amount
               </span>
-              <span className="font-display text-2xl font-bold text-[#09575c] leading-none">
+              <span className="text-2xl font-bold text-[#1E293B] leading-none">
                 {formatUsd(order.totalAmountUsd)}
               </span>
             </div>
-            <div className="col-span-2 pt-2 border-t border-[#e5e8e8] flex flex-wrap items-center justify-between gap-2 text-xs text-[#565c5d]">
-              <span className="font-semibold text-[#162223]">
+            <div className="col-span-2 pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
+              <span className="font-semibold text-[#1E293B]">
                 {order.matchTitle}
               </span>
               <span>
@@ -132,45 +129,43 @@ export function ManualPaymentModal({
           </div>
 
           {/* Owner Bitcoin Wallet Details */}
-          <div className="rounded-xl border border-[#09575c]/25 bg-white p-5 space-y-3.5">
+          <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#09575c]">
-                <Bitcoin className="h-4 w-4 text-[#2cc7a1]" />
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E293B]">
+                <Bitcoin className="h-4 w-4 text-[#546EE5]" />
                 <span>Bitcoin (BTC) Payment Wallet</span>
               </div>
-              <span className="text-[10px] font-medium text-[#565c5d]">
-                Manual verification
-              </span>
+              <span className="text-xs text-[#64748B]">Manual verification</span>
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-2 border-b border-[#efefef]">
-                <span className="text-[#565c5d]">Payment Method</span>
-                <span className="font-semibold text-[#162223]">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-2 border-b border-[#F1F5F9]">
+                <span className="text-[#64748B]">Payment Method</span>
+                <span className="font-semibold text-[#1E293B]">
                   {BUSINESS_CONFIG.payment.methodLabel}
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-2 border-b border-[#efefef]">
-                <span className="text-[#565c5d]">Network</span>
-                <span className="font-semibold text-[#162223]">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-2 border-b border-[#F1F5F9]">
+                <span className="text-[#64748B]">Network</span>
+                <span className="font-semibold text-[#1E293B]">
                   {BUSINESS_CONFIG.payment.network}
                 </span>
               </div>
 
               <div className="pt-1 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#565c5d]">
+                  <span className="text-xs font-semibold text-[#64748B]">
                     Wallet Address
                   </span>
                   <button
                     type="button"
                     onClick={() => void handleCopyWalletOnly()}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#09575c] hover:text-[#095c51] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#546EE5] hover:underline cursor-pointer"
                   >
                     {copiedWallet ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#095c51]" />
+                        <Check className="h-3.5 w-3.5" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -182,7 +177,7 @@ export function ManualPaymentModal({
                   </button>
                 </div>
 
-                <div className="rounded-lg border border-[#dfe3e3] bg-[#f8fafa] px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold text-[#09575c] break-all select-all">
+                <div className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 font-mono text-xs sm:text-sm font-bold text-[#1E293B] break-all select-all">
                   {BUSINESS_CONFIG.payment.walletAddress}
                 </div>
               </div>
@@ -190,9 +185,9 @@ export function ManualPaymentModal({
           </div>
 
           {/* Instructions */}
-          <div className="rounded-xl bg-[#efefef]/70 border border-[#dfe3e3] p-4 flex items-start gap-3">
-            <ShieldAlert className="h-5 w-5 text-[#09575c] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#565c5d] leading-relaxed">
+          <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex items-start gap-3">
+            <ShieldAlert className="h-5 w-5 text-[#546EE5] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#475569] leading-relaxed">
               {BUSINESS_CONFIG.payment.paymentNotice}
             </p>
           </div>
@@ -202,12 +197,12 @@ export function ManualPaymentModal({
             <button
               type="button"
               onClick={() => void handleCopyPaymentDetails()}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dfe3e3] bg-white px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#09575c] hover:border-[#09575c] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#1E293B] hover:border-[#546EE5] transition-colors cursor-pointer"
             >
               {copiedDetails ? (
                 <>
-                  <Check className="h-4 w-4 text-[#095c51]" />
-                  <span>Payment Details Copied</span>
+                  <Check className="h-4 w-4 text-[#546EE5]" />
+                  <span>Details Copied</span>
                 </>
               ) : (
                 <>
@@ -221,9 +216,9 @@ export function ManualPaymentModal({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2cc7a1] bg-[#2cc7a1]/15 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#09575c] hover:bg-[#2cc7a1]/25 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded border border-[#546EE5] bg-[#F4F7FE] px-4 py-3 text-sm font-semibold text-[#546EE5] hover:bg-[#546EE5] hover:text-white transition-colors"
             >
-              <MessageCircle className="h-4 w-4 text-[#095c51]" />
+              <MessageCircle className="h-4 w-4" />
               <span>Contact on WhatsApp</span>
             </a>
           </div>
@@ -231,16 +226,10 @@ export function ManualPaymentModal({
           <button
             type="button"
             onClick={onConfirmPaymentSubmitted}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#09575c] px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white hover:bg-[#095c51] transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded bg-[#546EE5] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#445CD1] transition-colors cursor-pointer"
           >
             <span>I&apos;ve Made Payment</span>
           </button>
-
-          <p className="text-[11px] text-center text-[#565c5d]">
-            Status remains <strong>PENDING PAYMENT VERIFICATION</strong> until our team
-            verifies your Bitcoin payment and sends your PDF/QR ticket to{" "}
-            <span className="font-medium text-[#162223]">{order.customerEmail}</span>.
-          </p>
         </div>
       </div>
     </div>

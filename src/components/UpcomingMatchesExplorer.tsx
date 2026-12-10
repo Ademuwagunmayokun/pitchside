@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, Calendar, Info, RefreshCw } from "lucide-react";
+import { AlertCircle, Calendar, RefreshCw } from "lucide-react";
 import { COMPETITION_FILTER_OPTIONS } from "@/config/business";
 import type { CompetitionFilterKey, NormalizedFixture } from "@/types/football";
 import { fetchUpcomingFixtures } from "@/lib/api-football";
@@ -13,9 +13,11 @@ interface UpcomingMatchesExplorerProps {
   competition: CompetitionFilterKey;
   selectedDate: string;
   onCompetitionChange: (comp: CompetitionFilterKey) => void;
+  onDateChange?: (date: string) => void;
   onResetFilters?: () => void;
   maxItems?: number;
   showHeading?: boolean;
+  onFixturesLoaded?: (fixtures: NormalizedFixture[]) => void;
 }
 
 export function UpcomingMatchesExplorer({
@@ -23,9 +25,11 @@ export function UpcomingMatchesExplorer({
   competition,
   selectedDate,
   onCompetitionChange,
+  onDateChange,
   onResetFilters,
   maxItems,
   showHeading = true,
+  onFixturesLoaded,
 }: UpcomingMatchesExplorerProps) {
   const [fixtures, setFixtures] = useState<NormalizedFixture[]>([]);
   const [status, setStatus] = useState<"loading" | "ok" | "error">("loading");
@@ -50,6 +54,7 @@ export function UpcomingMatchesExplorer({
       if (res.status === "ok") {
         setFixtures(res.data);
         setStatus("ok");
+        onFixturesLoaded?.(res.data);
       } else {
         setFixtures([]);
         setStatus("error");
@@ -63,7 +68,7 @@ export function UpcomingMatchesExplorer({
     return () => {
       active = false;
     };
-  }, [selectedDate, refreshTick]);
+  }, [selectedDate, refreshTick, onFixturesLoaded]);
 
   const filteredMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -103,31 +108,29 @@ export function UpcomingMatchesExplorer({
     : filteredMatches;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+    <section className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
       {showHeading && (
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#095c51]">
-              Live Online Match Schedules
-            </span>
-            <h2 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#162223] mt-1">
-              UPCOMING MATCHES
-            </h2>
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B]">
+            Upcoming matches
+          </h2>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-2 rounded-xl bg-white border border-[#dfe3e3] px-3.5 py-2 text-xs text-[#565c5d]">
-              <Info className="h-4 w-4 text-[#09575c] shrink-0" />
-              <span>
-                Times in <strong>Africa/Lagos (WAT)</strong>
-              </span>
-            </div>
+            {onDateChange && (
+              <input
+                type="date"
+                aria-label="Filter matches by date"
+                value={selectedDate}
+                onChange={(e) => onDateChange(e.target.value)}
+                className="rounded border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs text-[#1E293B] focus:border-[#546EE5] focus:outline-none"
+              />
+            )}
 
             <button
               type="button"
               onClick={() => setRefreshTick((t) => t + 1)}
               disabled={status === "loading"}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#dfe3e3] bg-white px-3.5 py-2 text-xs font-semibold text-[#09575c] hover:border-[#09575c] transition-colors disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] hover:text-[#1E293B] transition-colors disabled:opacity-60 cursor-pointer"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${status === "loading" ? "animate-spin" : ""}`}
@@ -138,8 +141,8 @@ export function UpcomingMatchesExplorer({
         </div>
       )}
 
-      {/* Competition Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-2 mb-8">
+      {/* Clean Filter Pills */}
+      <div className="flex flex-wrap items-center gap-2 mb-7">
         {COMPETITION_FILTER_OPTIONS.map((opt) => {
           const active = competition === opt.value;
           return (
@@ -147,10 +150,10 @@ export function UpcomingMatchesExplorer({
               key={opt.value}
               type="button"
               onClick={() => onCompetitionChange(opt.value)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#09575c] text-white"
-                  : "bg-white border border-[#dfe3e3] text-[#565c5d] hover:border-[#09575c]/50 hover:text-[#09575c]"
+                  ? "bg-[#546EE5] text-white"
+                  : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:border-[#546EE5] hover:text-[#546EE5]"
               }`}
             >
               {opt.label}
@@ -159,47 +162,49 @@ export function UpcomingMatchesExplorer({
         })}
       </div>
 
-      {/* Loading Skeleton */}
+      {/* Loading Skeleton (4-column matching Hellotickets) */}
       {status === "loading" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((idx) => (
-            <div
-              key={idx}
-              className="h-[420px] rounded-2xl border border-[#dfe3e3] bg-white animate-pulse"
-            />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((idx) => (
+            <div key={idx} className="space-y-2.5">
+              <div className="aspect-[16/10] rounded-lg bg-[#F1F5F9] animate-pulse" />
+              <div className="h-3 w-2/3 rounded bg-[#F1F5F9] animate-pulse" />
+              <div className="h-4 w-5/6 rounded bg-[#F1F5F9] animate-pulse" />
+              <div className="h-4 w-1/4 rounded bg-[#F1F5F9] animate-pulse" />
+            </div>
           ))}
         </div>
       )}
 
       {/* Error State */}
       {status === "error" && (
-        <div className="bg-white rounded-2xl border border-[#c23b3b]/30 p-8 text-center space-y-3">
-          <AlertCircle className="h-8 w-8 text-[#c23b3b] mx-auto" />
-          <h3 className="font-display text-2xl font-bold uppercase text-[#162223]">
+        <div className="rounded-lg border border-[#D92D20]/30 bg-[#FEF2F2] p-8 text-center space-y-3">
+          <AlertCircle className="h-8 w-8 text-[#D92D20] mx-auto" />
+          <h3 className="text-lg font-bold text-[#1E293B]">
             Unable to Load Upcoming Fixtures
           </h3>
-          <p className="text-sm text-[#565c5d] max-w-md mx-auto">
+          <p className="text-sm text-[#475569] max-w-md mx-auto">
             {errorMessage}
           </p>
           <button
             type="button"
             onClick={() => setRefreshTick((t) => t + 1)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#09575c] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#095c51] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded bg-[#546EE5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#445CD1] transition-colors cursor-pointer"
           >
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw className="h-4 w-4" />
             <span>Try Again</span>
           </button>
         </div>
       )}
 
-      {/* Match Grid or Empty State */}
+      {/* Empty State */}
       {status === "ok" && visibleMatches.length === 0 && (
-        <div className="bg-white rounded-2xl border border-[#dfe3e3] p-10 text-center space-y-3">
-          <Calendar className="h-8 w-8 text-[#09575c] mx-auto" />
-          <h3 className="font-display text-2xl font-bold uppercase text-[#162223]">
+        <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-10 text-center space-y-3">
+          <Calendar className="h-8 w-8 text-[#546EE5] mx-auto" />
+          <h3 className="text-lg font-bold text-[#1E293B]">
             No Upcoming Matches Match Your Filters
           </h3>
-          <p className="text-sm text-[#565c5d] max-w-md mx-auto">
+          <p className="text-sm text-[#475569] max-w-md mx-auto">
             {selectedDate
               ? "No scheduled fixtures were found on this date for the selected competition."
               : "Try adjusting your search query or switching to All Matches."}
@@ -208,7 +213,7 @@ export function UpcomingMatchesExplorer({
             <button
               type="button"
               onClick={onResetFilters}
-              className="mt-2 inline-flex items-center justify-center rounded-xl bg-[#09575c] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#095c51] transition-colors cursor-pointer"
+              className="mt-2 inline-flex items-center justify-center rounded bg-[#546EE5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#445CD1] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -216,8 +221,9 @@ export function UpcomingMatchesExplorer({
         </div>
       )}
 
+      {/* 4-Column Hellotickets Activity Grid */}
       {status === "ok" && visibleMatches.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8">
           {visibleMatches.map((match) => (
             <MatchCard key={match.id} match={match} />
           ))}

@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Oswald } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const oswald = Oswald({
-  variable: "--font-oswald",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: `${BUSINESS_CONFIG.brand.name} — Football Matchday Tickets & Event Discovery`,
+  title: `${BUSINESS_CONFIG.brand.name} — Football Matchday Tickets Worldwide`,
   description:
-    "Discover upcoming football matches across Europe's top competitions, select ticket categories, and complete your booking via manual payment verification.",
+    "Book football matchday tickets across Europe's top competitions with manual Bitcoin payment verification and direct email delivery.",
 };
 
 export default function RootLayout({
@@ -28,11 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${oswald.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col bg-[#efefef] text-[#565c5d]">
+    <html lang="en" className={`${inter.variable} h-full`}>
+      <body className="min-h-full flex flex-col bg-white text-[#1E293B]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

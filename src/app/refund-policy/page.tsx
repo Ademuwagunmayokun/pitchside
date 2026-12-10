@@ -4,21 +4,21 @@ import { BUSINESS_CONFIG } from "@/config/business";
 export default function RefundPolicyPage() {
   return (
     <div className="pb-16">
-      <section className="bg-[#09575c] text-white py-12">
+      <section className="bg-[#F4F7FE] border-b border-[#E2E8F0] py-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2cc7a1]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#546EE5]">
             Booking Protection
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight mt-2">
-            REFUND POLICY
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1E293B] mt-1.5">
+            Refund Policy
           </h1>
         </div>
       </section>
 
       <article className="mx-auto max-w-4xl px-4 sm:px-6 pt-10">
-        <div className="bg-white rounded-2xl border border-[#dfe3e3] p-6 sm:p-10 space-y-6 text-sm text-[#565c5d] leading-relaxed">
+        <div className="bg-white rounded-lg border border-[#E2E8F0] p-6 sm:p-10 space-y-6 text-sm text-[#475569] leading-relaxed">
           <section className="space-y-2">
-            <h2 className="font-display text-2xl font-bold uppercase text-[#162223]">
+            <h2 className="text-lg font-bold text-[#1E293B]">
               1. Unfulfilled or Unavailable Allocations
             </h2>
             <p>
@@ -30,7 +30,7 @@ export default function RefundPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-2xl font-bold uppercase text-[#162223]">
+            <h2 className="text-lg font-bold text-[#1E293B]">
               2. Postponed or Rescheduled Fixtures
             </h2>
             <p>
@@ -42,7 +42,7 @@ export default function RefundPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-2xl font-bold uppercase text-[#162223]">
+            <h2 className="text-lg font-bold text-[#1E293B]">
               3. Confirmed Ticket Cancellations
             </h2>
             <p>
@@ -52,11 +52,11 @@ export default function RefundPolicyPage() {
             </p>
           </section>
 
-          <div className="pt-4 border-t border-[#efefef] flex gap-4 text-xs font-semibold uppercase tracking-wider">
-            <Link href="/contact" className="text-[#09575c] hover:underline">
+          <div className="pt-4 border-t border-[#F1F5F9] flex gap-5 text-xs font-semibold">
+            <Link href="/contact" className="text-[#546EE5] hover:underline">
               Contact Support
             </Link>
-            <Link href="/terms" className="text-[#09575c] hover:underline">
+            <Link href="/terms" className="text-[#546EE5] hover:underline">
               Terms and Conditions
             </Link>
           </div>
