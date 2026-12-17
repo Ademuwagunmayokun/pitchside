@@ -232,8 +232,20 @@ function CheckoutInner() {
     setPaymentModalOpen(true);
   };
 
-  const handleConfirmPaymentSubmitted = () => {
+  const handleConfirmPaymentSubmitted = async () => {
     if (!activeOrder) return;
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(activeOrder),
+      });
+      if (!response.ok) throw new Error("Unable to submit order");
+    } catch (error) {
+      console.error(error);
+      window.alert("Your order could not be sent to the server. Please try again.");
+      return;
+    }
     saveLocalOrder(activeOrder);
     clearPendingCheckout();
     window.dispatchEvent(new Event("pitchside-orders-updated"));
